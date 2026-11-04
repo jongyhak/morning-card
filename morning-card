@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오늘의 아침 인사말 & 건강 명언 카드 보내기 - 시니어 라이프 포털</title>
+<meta name="description" content="소중한 지인과 가족에게 카카오톡으로 바로 복사해서 보낼 수 있는 요일별·계절별 아침 안부 인사말과 건강 명언 카드를 무료로 만들어 보세요.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4970826371996884" crossorigin="anonymous"></script>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+    background-color: #f4f6f9;
+    color: #222;
+    margin: 0;
+    padding: 15px;
+    line-height: 1.7;
+  }
+  .app-box {
+    max-width: 680px;
+    margin: 10px auto 30px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px 22px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+  h1 { font-size: 26px; color: #1e3a8a; margin: 0 0 8px; }
+  .subtitle { font-size: 16px; color: #555; margin-bottom: 22px; }
+  .cat-btns {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .cat-btn {
+    padding: 10px 16px;
+    font-size: 16px;
+    font-weight: 700;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    border-radius: 30px;
+    cursor: pointer;
+    color: #334155;
+  }
+  .cat-btn.active {
+    background: #1a56db;
+    color: #fff;
+    border-color: #1a56db;
+  }
+  .card-preview {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 3px solid #f59e0b;
+    border-radius: 16px;
+    padding: 35px 22px;
+    margin-bottom: 20px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: inset 0 0 15px rgba(255,255,255,0.6);
+  }
+  .card-date { font-size: 17px; font-weight: 700; color: #92400e; margin-bottom: 12px; }
+  .card-msg { font-size: 22px; font-weight: 800; color: #1f2937; word-break: keep-all; line-height: 1.55; margin-bottom: 15px; }
+  .card-quote { font-size: 16px; color: #78350f; font-weight: 600; background: rgba(255,255,255,0.6); padding: 10px 14px; border-radius: 10px; }
+  .action-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .btn-main {
+    padding: 16px;
+    font-size: 18px;
+    font-weight: 800;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .btn-next { background: #e2e8f0; color: #1e293b; }
+  .btn-copy { background: #fee500; color: #191919; }
+  .toast {
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    background: #065f46;
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-box">
+  <h1>🌅 오늘의 아침 인사 & 명언 카드</h1>
+  <p class="subtitle">원하는 주제를 고르고 카톡방에 바로 복사해서 보내보세요!</p>
+
+  <div class="cat-btns">
+    <button class="cat-btn active" onclick="setCat('morning', this)">☀️ 아침 안부</button>
+    <button class="cat-btn" onclick="setCat('health', this)">🌿 건강 기원</button>
+    <button class="cat-btn" onclick="setCat('wealth', this)">🍀 행운·재물</button>
+    <button class="cat-btn" onclick="setCat('weekend', this)">🌺 주말·휴일</button>
+  </div>
+
+  <div class="card-preview" id="cardBox">
+    <div class="card-date" id="todayDate"></div>
+    <div class="card-msg" id="mainMsg"></div>
+    <div class="card-quote" id="subQuote"></div>
+  </div>
+
+  <div class="action-btns">
+    <button class="btn-main btn-next" onclick="nextCard()">🔄 다른 문구 보기</button>
+    <button class="btn-main btn-copy" onclick="copyText()">💬 카톡 문구 복사하기</button>
+  </div>
+  <div class="toast" id="toastMsg">✅ 문구가 복사되었습니다! 카카오톡 채팅방에 '붙여넣기' 하세요.</div>
+</div>
+
+<!-- 애드센스 승인용 상세 가이드 및 칼럼 섹션 -->
+<section style="max-width: 680px; margin: 30px auto; padding: 30px 24px; background: #ffffff; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: left;">
+  <h2 style="font-size: 21px; color: #1a56db; border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; margin-top: 0;">💌 좋은 아침 인사말이 인간관계와 뇌 건강에 미치는 긍정적 효과</h2>
+  <p style="font-size: 15.5px; color: #4b5563;">매일 아침 눈을 떠 소중한 가족, 친구, 동창회 지인들에게 따뜻한 안부 인사 한마디를 건네는 습관은 단순한 예절을 넘어 시니어 세대의 정서적 유대감과 정신 건강을 지키는 데 매우 중요한 역할을 합니다. 본 서비스는 별도의 이미지 저장 없이 버튼 한 번으로 정성스러운 아침 편지와 건강 명언을 복사하여 카카오톡이나 문자 메시지로 즉시 전송할 수 있도록 제작된 무료 생활 도구입니다.</p>
+
+  <h3 style="font-size: 18px; color: #1f2937; margin-top: 26px;">1. 중장년층의 사회적 고립 예방과 행복 호르몬 분비</h3>
+  <p style="font-size: 15.5px; color: #4b5563;">노년기 심리학 연구에 따르면, 은퇴 이후 사회적 교류가 줄어들기 쉬운 시기에 규칙적으로 안부를 주고받는 관계망을 유지하는 것은 우울감을 낮추고 삶의 만족도를 높이는 핵심 요인입니다. 아침에 상대방의 건강과 행복을 기원하는 긍정적인 문장을 읽고 전달하는 과정에서 뇌에서는 유대감과 신뢰를 담당하는 호르몬인 <strong>옥시토신(Oxytocin)</strong>과 행복감을 주는 <strong>세로토닌(Serotonin)</strong> 분비가 촉진됩니다. 짧은 안부 메시지 하나가 보내는 사람과 받는 사람 모두에게 하루를 활기차게 시작하는 비타민이 되는 셈입니다.</p>
+
+  <h3 style="font-size: 18px; color: #1f2937; margin-top: 26px;">2. 상황별·계절별 센스 있는 아침 안부 인사 작성 요령</h3>
+  <ul style="font-size: 15.5px; color: #4b5563; padding-left: 20px;">
+    <li style="margin-bottom: 10px;"><strong>환절기 및 날씨 변화 언급하기:</strong> 일교차가 큰 봄·가을이나 무더운 여름, 매서운 겨울철에는 계절의 변화에 맞춘 건강 당부(따뜻한 차 한 잔, 옷차림 유의, 수분 섭취 등)를 덧붙이면 상대방이 세심한 배려를 느낄 수 있습니다.</li>
+    <li style="margin-bottom: 10px;"><strong>요일별 맞춤 에너지 전달하기:</strong> 한 주를 시작하는 월요일에는 활기찬 응원을, 피로가 쌓이는 수요일과 목요일에는 격려와 여유를, 금요일과 주말에는 편안한 휴식과 가족과의 행복한 시간을 기원하는 문구가 좋습니다.</li>
+    <li style="margin-bottom: 10px;"><strong>부담 없는 길이와 따뜻한 맺음말:</strong> 너무 긴 글보다는 한눈에 들어오는 3~4줄 분량의 진심 어린 덕담과 짧은 건강 명언을 함께 보내는 것이 가독성이 높고 답장에 대한 부담도 줄여줍니다.</li>
+  </ul>
+
+  <h3 style="font-size: 18px; color: #1f2937; margin-top: 26px;">3. 카카오톡으로 인사말 복사 및 전송하는 방법</h3>
+  <p style="font-size: 15.5px; color: #4b5563;">화면 상단의 주제 버튼(아침 안부, 건강 기원, 행운·재물, 주말·휴일) 중 원하는 테마를 선택한 뒤, [다른 문구 보기]를 눌러 마음에 드는 글귀를 고르세요. 이후 노란색 <strong>[카톡 문구 복사하기]</strong> 버튼을 누르면 오늘 날짜와 인사말, 명언, 그리고 이 사이트의 바로가기 주소가 스마트폰 클립보드에 자동 복사됩니다. 카카오톡 대화창 입력란을 손가락으로 2초간 꾹 누른 뒤 <strong>[붙여넣기]</strong>를 선택해 전송하시면 됩니다.</p>
+
+  <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; text-align: center;">
+    <a href="https://jongyhak.github.io/" style="display: inline-block; padding: 12px 22px; background: #1a56db; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 15px;">🏠 시니어 & 라이프 메인 포털 홈으로 이동</a>
+  </div>
+</section>
+
+<script>
+const data = {
+  morning: [
+    { msg: "상쾌한 아침 공기와 함께 기분 좋은 하루가 시작되었습니다. 오늘도 웃음꽃 활짝 피는 행복한 날 보내세요!", quote: "💡 오늘의 명언: 웃음은 부작용 없는 최고의 명약입니다." },
+    { msg: "따뜻한 차 한 잔의 여유로 시작하는 아름다운 아침입니다. 계시는 곳마다 기쁨과 평안이 가득하시길 바랍니다.", quote: "💡 오늘의 명언: 감사하는 마음은 일상을 축제로 만듭니다." },
+    { msg: "어제보다 더 젊고 활기찬 오늘을 응원합니다! 발걸음마다 좋은 일만 가득하시길 진심으로 기원합니다.", quote: "💡 오늘의 명언: 나이는 숫자에 불과하며, 열정이 청춘을 만듭니다." }
+  ],
+  health: [
+    { msg: "세상에서 가장 소중한 보물은 바로 건강입니다. 오늘도 가벼운 산책과 스트레칭으로 활력 넘치는 하루 보내세요!", quote: "🌿 건강 수칙: 아침 기상 직후 미지근한 물 한 잔은 혈액순환을 돕습니다." },
+    { msg: "일교차가 있는 날씨에 감기 조심하시고, 제철 음식 든든히 챙겨 드시며 늘 강건하시길 마음 깊이 응원합니다.", quote: "🌿 건강 수칙: 하루 30분 햇볕을 쬐며 걷기는 뼈와 뇌 건강의 비결입니다." },
+    { msg: "마음이 편안해야 몸도 건강해집니다. 근심 걱정은 잠시 내려놓으시고 편안하고 미소 가득한 하루 되세요.", quote: "🌿 건강 수칙: 깊은 복식호흡은 스트레스를 낮추고 면역력을 높여줍니다." }
+  ],
+  wealth: [
+    { msg: "오늘 귀하의 걸음마다 복이 따라붙고, 뜻밖의 기쁜 소식과 풍요로운 행운이 문전성시를 이루길 기원합니다!", quote: "🍀 행운 글귀: 밝은 표정과 긍정적인 말투가 좋은 운을 불러옵니다." },
+    { msg: "하늘의 복록과 땅의 재물운이 가득 열리는 좋은 날입니다. 계획하시는 모든 일이 순조롭게 풀리시길 바랍니다.", quote: "🍀 행운 글귀: 베푸는 따뜻한 말 한마디가 천 냥 빚을 갚고 복이 되어 돌아옵니다." }
+  ],
+  weekend: [
+    { msg: "한 주 동안 수고 많으셨습니다! 주말에는 사랑하는 가족, 좋은 사람들과 맛있는 음식 나누며 푹 쉬시길 바랍니다.", quote: "🌺 휴식 명언: 잘 쉬는 것도 내일을 위한 훌륭한 준비입니다." },
+    { msg: "여유롭고 평화로운 휴일 아침입니다. 자연의 풍경도 감상하시고 마음의 재충전을 가득 채우는 시간 보내세요!", quote: "🌺 휴식 명언: 일상의 작은 여유가 인생의 큰 행복을 만듭니다." }
+  ]
+};
+
+let curCat = 'morning';
+let curIdx = 0;
+
+function updateDate() {
+  const d = new Date();
+  const days = ['일','월','화','수','목','금','토'];
+  document.getElementById('todayDate').innerText = `📅 ${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${days[d.getDay()]}요일)`;
+}
+
+function renderCard() {
+  const item = data[curCat][curIdx];
+  document.getElementById('mainMsg').innerText = item.msg;
+  document.getElementById('subQuote').innerText = item.quote;
+}
+
+function setCat(cat, btn) {
+  curCat = cat;
+  curIdx = 0;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCard();
+}
+
+function nextCard() {
+  curIdx = (curIdx + 1) % data[curCat].length;
+  renderCard();
+}
+
+function copyText() {
+  const dateStr = document.getElementById('todayDate').innerText;
+  const msg = document.getElementById('mainMsg').innerText;
+  const quote = document.getElementById('subQuote').innerText;
+  const fullText = `${dateStr}\n\n${msg}\n\n${quote}\n\n👉 나도 안부 카드 보내기: https://jongyhak.github.io/morning-card/`;
+  navigator.clipboard.writeText(fullText).then(() => {
+    const t = document.getElementById('toastMsg');
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 3500);
+  });
+}
+
+updateDate();
+renderCard();
+</script>
+</body>
+</html>
